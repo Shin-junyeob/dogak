@@ -25,6 +25,13 @@ a { color: inherit; }
 #shelf h1 { margin: 0; font-size: 2.75rem; font-weight: 400; }
 .tagline { margin: .75rem 0 0; font-size: 1.25rem; }
 .intro { margin: .5rem 0 2.5rem; color: var(--faint); }
+/* 손가락이 주된 입력인 기기(휴대폰·태블릿)에만 보이는 안내 */
+#phone { display: none; margin: 0 0 2.5rem; padding: 1.25rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; }
+@media (pointer: coarse) { #phone { display: block; } }
+#phone p { margin: 0; }
+#address { margin: .75rem 0 1rem !important; color: var(--faint); font-size: .9375rem; user-select: all; -webkit-user-select: all; }
+#copied:not(:empty) { margin-top: .75rem; }
+#copy { min-height: 2.75rem; }
 #langs { display: flex; gap: 1.5rem; margin-bottom: 2.5rem; }
 #langs button { padding: .25rem 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--faint); font: inherit; font-size: 1.125rem; cursor: pointer; }
 #langs button:hover { color: var(--ink); }
@@ -116,10 +123,10 @@ a { color: inherit; }
 .end button { margin-top: 1rem; }
 .end { break-inside: avoid; text-align: center; padding-top: 2em; }
 .text .end p { text-indent: 0; }
-#import, .end button { padding: .25rem 1.25rem; border: 1px solid var(--rule); border-radius: 6px;
+#import, #copy, .end button { padding: .25rem 1.25rem; border: 1px solid var(--rule); border-radius: 6px;
   background: none; color: inherit; font: inherit; font-size: 1rem; cursor: pointer;
 }
-#import:hover, .end button:hover { border-color: var(--caret); }
+#import:hover, #copy:hover, .end button:hover { border-color: var(--caret); }
 
 /* ---- 넘어가는 종이 한 장. 조각들이 책등부터 차례로 안쪽에 들어 있어 각도가 쌓인다 (app.js 의 makeLeaf) ---- */
 .leaf, .strip, .face { position: absolute; top: 0; height: 100%; }

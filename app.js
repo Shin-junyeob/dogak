@@ -115,6 +115,15 @@ function showShelf() {
 
 for (const lang of ["ko", "en"]) $(`shelf-${lang}`).addEventListener("click", () => { setShelfLang(lang); showShelf(); });
 
+$("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("address").textContent);
+    $("copied").textContent = "복사했습니다. 나에게 보내 두고 컴퓨터에서 열어 보세요.";
+  } catch { // 카톡·인스타 안의 브라우저는 복사를 막기도 한다
+    $("copied").textContent = "복사가 막혀 있습니다. 위 주소를 길게 눌러 복사해 주세요.";
+  }
+});
+
 $("import").addEventListener("click", () => $("file").click());
 $("file").addEventListener("change", async () => {
   const [file] = $("file").files;
