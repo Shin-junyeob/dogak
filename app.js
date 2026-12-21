@@ -41,7 +41,33 @@ const el = (tag, cls, content = "") => {
   return e;
 };
 
+// ---- 판본: 책 하나에 원문과 번역이 있다 ----
+// 원문의 id 는 책 id 그대로, 번역은 "alice.ko" 처럼 언어를 붙인다. 읽던 위치도 이 id 로 따로 저장한다.
+const LANGS = { ko: "한국어", en: "영어" };
+const otherLang = (lang) => (lang === "ko" ? "en" : "ko");
+function edition(b, lang) {
+  const original = lang === b.lang;
+  return { id: original ? b.id : `${b.id}.${lang}`, work: b, lang, year: b.year, ...b.names[lang], ready: lang in b.names };
+}
+const editionById = (id) => BOOKS.flatMap((b) => [edition(b, "ko"), edition(b, "en")]).find((e) => e.id === id && e.ready);
+
+let shelfLang = navigator.language?.startsWith("ko") ? "ko" : "en";
+try { shelfLang = localStorage.getItem("dogak:lang") ?? shelfLang; } catch { /* 저장이 막힌 브라우저 */ }
+function setShelfLang(lang) {
+  shelfLang = lang;
+  try { localStorage.setItem("dogak:lang", lang); } catch { /* 이번 방문에만 */ }
+}
+
 // ---- 책장 ----
+// 고른 언어의 번역이 아직 없으면 원문을 대신 꽂아 둔다
+function workItem(b) {
+  const wanted = edition(b, shelfLang);
+  const e = wanted.ready ? wanted : edition(b, b.lang);
+  const li = shelfItem(e);
+  if (!wanted.ready) li.firstChild.append(el("span", "resume", `${LANGS[b.lang]} 원문만 있습니다`));
+  return li;
+}
+
 function shelfItem(b) {
   const p = loadProgress(b.id);
   const a = el("a");
@@ -80,9 +106,14 @@ function showShelf() {
   shelf.hidden = false;
   document.title = "도각";
   scrollTo(0, 0);
-  for (const lang of ["ko", "en"]) $(`books-${lang}`).replaceChildren(...BOOKS.filter((b) => b.lang === lang).map(shelfItem));
+  for (const lang of ["ko", "en"]) {
+    $(`books-${lang}`).replaceChildren(...BOOKS.filter((b) => b.lang === lang).map(workItem));
+    $(`shelf-${lang}`).ariaPressed = String(lang === shelfLang);
+  }
   showMyBooks();
 }
+
+for (const lang of ["ko", "en"]) $(`shelf-${lang}`).addEventListener("click", () => { setShelfLang(lang); showShelf(); });
 
 $("import").addEventListener("click", () => $("file").click());
 $("file").addEventListener("change", async () => {
@@ -254,11 +285,41 @@ function openChapter(n, spot = spotOf(n)) {
   $("chapters").value = n;
   const cover = el("div", "title-page");
   cover.append(el("h2", "", book.title), el("span", "", book.author));
+  if (book.credit) {
+    const credit = el("a", "translator", book.credit);
+    credit.href = book.source;
+    credit.target = "_blank";
+    credit.rel = "noopener";
+    cover.append(credit);
+  }
+  const other = book.work && edition(book.work, otherLang(book.lang));
+  $("switch").hidden = !other?.ready;
+  if (other) $("switch").textContent = `${LANGS[other.lang]}로 읽기`;
   if (book.chapters.length > 1) cover.append(el("p", "chapter-title", book.chapters[n].title));
   text.replaceChildren(cover, ...paragraphs.map((p) => el("p", "", p)), el("div", "end"));
   at = spot.at;
   moveTo(spot.at, spot.typed, false);
 }
+// 읽던 자리에서 다른 언어로. 번역은 문단을 합치거나 나누므로 챕터 안에서 글이 진행된 비율로 자리를 찾는다
+function samePlace(from, n, to) {
+  const starts = (ps) => { let sum = 0; const s = ps.map((p) => (sum += p.length) - p.length); return s.map((x) => x / sum); };
+  if (n === from.length) return to.length;
+  const here = starts(from)[n], there = starts(to);
+  return there.reduce((best, x, i) => (Math.abs(x - here) < Math.abs(there[best] - here) ? i : best), 0);
+}
+$("switch").addEventListener("click", async () => {
+  const from = book, other = edition(book.work, otherLang(book.lang));
+  let chapters;
+  try { chapters = await fetchChapters(other.id); } catch (e) { console.error(e); hint.textContent = "번역을 불러오지 못했습니다"; return; }
+  if (book !== from) return;
+  const p = loadProgress(other.id);
+  const place = samePlace(paragraphs, at, chapters[chapter].paragraphs);
+  if (p.spots[chapter]?.at !== place) p.spots[chapter] = { at: place, typed: "" };
+  p.chapter = chapter;
+  try { localStorage.setItem(key(other.id), JSON.stringify(p)); } catch { /* 처음부터 열린다 */ }
+  setShelfLang(other.lang);
+  location.hash = other.id;
+});
 // 다 친 챕터를 다시 고르면 처음부터
 $("chapters").addEventListener("change", (e) => {
   const n = Number(e.target.value);
@@ -379,15 +440,18 @@ function relayout() {
 addEventListener("resize", relayout);
 document.fonts?.addEventListener("loadingdone", relayout);
 
+async function fetchChapters(id) {
+  const res = await fetch(`books/${id}.json`);
+  if (!res.ok) throw new Error(res.status);
+  return res.json();
+}
 async function route() {
   const id = location.hash.slice(1);
-  const listed = BOOKS.find((b) => b.id === id);
+  const listed = editionById(id);
   let found = null;
   try {
     if (listed) {
-      const res = await fetch(`books/${id}.json`);
-      if (!res.ok) throw new Error(res.status);
-      found = { ...listed, chapters: await res.json() };
+      found = { ...listed, chapters: await fetchChapters(id) };
     } else if (id.startsWith("my-")) found = await myBooks.get(id);
   } catch (e) {
     console.error(e);

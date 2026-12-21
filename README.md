@@ -22,9 +22,10 @@ uv run tools/build_books.py   # 책 본문 다시 받기 (books.js, books/)
 
 ## 책 출처
 
-모두 저작권 보호 기간이 끝난 작품입니다.
+원작은 모두 저작권 보호 기간이 끝난 작품입니다.
 
 - 한국어: [위키문헌](https://ko.wikisource.org) - 동백꽃, 봄·봄(김유정), 운수 좋은 날(현진건), 메밀꽃 필 무렵(이효석), 날개(이상)
-- 영어: [Project Gutenberg](https://www.gutenberg.org) - Alice’s Adventures in Wonderland, The Adventures of Sherlock Holmes, The Great Gatsby, Pride and Prejudice
+- 영어: [Project Gutenberg](https://www.gutenberg.org) - The Wonderful Wizard of Oz, Alice’s Adventures in Wonderland, The Adventures of Sherlock Holmes, The Great Gatsby, Pride and Prejudice
+- 한국어 번역: [오즈의 마법사](https://ko.wikisource.org/wiki/번역:오즈의_마법사) - Woosa7 옮김, 위키문헌, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko). 본문은 고치지 않고 위키 서식만 뺐습니다. `books/oz.ko.json`도 같은 조건으로 배포합니다.
 
 글꼴은 Google Fonts의 [고운바탕](https://fonts.google.com/specimen/Gowun+Batang)입니다.

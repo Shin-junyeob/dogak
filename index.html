@@ -23,9 +23,13 @@
   <h1>도각</h1>
   <p class="tagline">도각도각 키보드로 타이핑하며 힐링하세요</p>
   <p class="intro">책을 한 글자씩 치며 천천히 읽습니다.</p>
+  <div id="langs" role="group" aria-label="읽을 언어">
+    <button id="shelf-ko" type="button">한국어</button>
+    <button id="shelf-en" type="button" lang="en">English</button>
+  </div>
   <div id="shelves">
-    <section><h2>한국어</h2><ul id="books-ko" class="books"></ul></section>
-    <section><h2 lang="en">English</h2><ul id="books-en" class="books"></ul></section>
+    <section><h2>한국 문학</h2><ul id="books-ko" class="books"></ul></section>
+    <section><h2>영미 문학</h2><ul id="books-en" class="books"></ul></section>
     <section id="mine">
       <h2>내 책</h2>
       <ul id="books-my" class="books"></ul>
@@ -40,6 +44,7 @@
 <main id="reader" hidden>
   <header>
     <a href="#">책장으로</a>
+    <button id="switch" type="button"></button>
     <select id="chapters" aria-label="챕터 고르기"></select>
     <span class="where"><span id="book-title"></span> <span id="count" aria-label="현재 쪽/전체 쪽"></span></span>
   </header>

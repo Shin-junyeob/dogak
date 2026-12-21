@@ -1,65 +1,118 @@
 const BOOKS = [
  {
   "id": "dongbaek",
-  "title": "동백꽃",
-  "author": "김유정",
+  "lang": "ko",
   "year": 1936,
-  "lang": "ko"
+  "names": {
+   "ko": {
+    "title": "동백꽃",
+    "author": "김유정"
+   }
+  }
  },
  {
   "id": "bombom",
-  "title": "봄·봄",
-  "author": "김유정",
+  "lang": "ko",
   "year": 1935,
-  "lang": "ko"
+  "names": {
+   "ko": {
+    "title": "봄·봄",
+    "author": "김유정"
+   }
+  }
  },
  {
   "id": "unsu",
-  "title": "운수 좋은 날",
-  "author": "현진건",
+  "lang": "ko",
   "year": 1924,
-  "lang": "ko"
+  "names": {
+   "ko": {
+    "title": "운수 좋은 날",
+    "author": "현진건"
+   }
+  }
  },
  {
   "id": "memil",
-  "title": "메밀꽃 필 무렵",
-  "author": "이효석",
+  "lang": "ko",
   "year": 1936,
-  "lang": "ko"
+  "names": {
+   "ko": {
+    "title": "메밀꽃 필 무렵",
+    "author": "이효석"
+   }
+  }
  },
  {
   "id": "nalgae",
-  "title": "날개",
-  "author": "이상",
+  "lang": "ko",
   "year": 1936,
-  "lang": "ko"
+  "names": {
+   "ko": {
+    "title": "날개",
+    "author": "이상"
+   }
+  }
+ },
+ {
+  "id": "oz",
+  "lang": "en",
+  "year": 1900,
+  "names": {
+   "en": {
+    "title": "The Wonderful Wizard of Oz",
+    "author": "L. Frank Baum"
+   },
+   "ko": {
+    "title": "오즈의 마법사",
+    "author": "라이먼 프랭크 바움",
+    "credit": "Woosa7 옮김, 위키문헌, CC BY-SA 4.0",
+    "source": "https://ko.wikisource.org/wiki/번역:오즈의_마법사"
+   }
+  }
  },
  {
   "id": "alice",
-  "title": "Alice’s Adventures in Wonderland",
-  "author": "Lewis Carroll",
+  "lang": "en",
   "year": 1865,
-  "lang": "en"
+  "names": {
+   "en": {
+    "title": "Alice’s Adventures in Wonderland",
+    "author": "Lewis Carroll"
+   }
+  }
  },
  {
   "id": "sherlock",
-  "title": "The Adventures of Sherlock Holmes",
-  "author": "Arthur Conan Doyle",
+  "lang": "en",
   "year": 1892,
-  "lang": "en"
+  "names": {
+   "en": {
+    "title": "The Adventures of Sherlock Holmes",
+    "author": "Arthur Conan Doyle"
+   }
+  }
  },
  {
   "id": "gatsby",
-  "title": "The Great Gatsby",
-  "author": "F. Scott Fitzgerald",
+  "lang": "en",
   "year": 1925,
-  "lang": "en"
+  "names": {
+   "en": {
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald"
+   }
+  }
  },
  {
   "id": "pride",
-  "title": "Pride and Prejudice",
-  "author": "Jane Austen",
+  "lang": "en",
   "year": 1813,
-  "lang": "en"
+  "names": {
+   "en": {
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen"
+   }
+  }
  }
 ];
