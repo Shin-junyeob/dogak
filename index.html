@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도각</title>
+<meta name="description" content="책을 한 글자씩 타이핑하며 천천히 읽는 곳">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shelf">
+  <h1>도각</h1>
+  <p class="intro">책을 한 글자씩 치며 천천히 읽습니다.</p>
+  <div id="shelves">
+    <section><h2>한국어</h2><ul id="books-ko" class="books"></ul></section>
+    <section><h2 lang="en">English</h2><ul id="books-en" class="books"></ul></section>
+    <section id="mine">
+      <h2>내 책</h2>
+      <ul id="books-my" class="books"></ul>
+      <button id="import" type="button">TXT · EPUB 파일 열기</button>
+      <input id="file" type="file" accept=".txt,.epub,text/plain,application/epub+zip" hidden>
+      <p class="note">파일은 어디로도 보내지 않고 이 브라우저에만 보관합니다. 복사 방지(DRM)가 걸린 전자책은 열 수 없습니다.</p>
+      <p id="import-note" role="alert"></p>
+    </section>
+  </div>
+</main>
+
+<main id="reader" hidden>
+  <header>
+    <a href="#">책장으로</a>
+    <select id="chapters" aria-label="챕터 고르기"></select>
+    <span class="where"><span id="book-title"></span> <span id="count" aria-label="현재 쪽/전체 쪽"></span></span>
+  </header>
+  <div id="book">
+    <div class="pane left"><span class="num"></span></div>
+    <div class="pane right"><span class="num"></span></div>
+    <div id="window"><article id="text" class="text"></article></div>
+  </div>
+  <footer>
+    <button id="prev" type="button">‹ 앞 장</button>
+    <p id="hint" role="status"></p>
+    <button id="next" type="button">다음 장 ›</button>
+  </footer>
+  <textarea id="input" aria-label="본문 따라 치기" rows="1"
+    autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+</main>
+
+<script src="books.js"></script>
+<script src="align.js"></script>
+<script src="mybooks.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

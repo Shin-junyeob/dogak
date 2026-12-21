@@ -1,0 +1,150 @@
+:root {
+  color-scheme: light dark;
+  --desk: light-dark(#dce1de, #141817);
+  --paper: light-dark(#f5f6f3, #212726);
+  --shade: light-dark(#1d292722, #0007);
+  --ink: light-dark(#1d2927, #e3e8e5);
+  --faint: light-dark(#5f6b68, #7d8985);
+  --rule: light-dark(#cdd4d1, #333b39);
+  --caret: light-dark(#b27d00, #e2b13c);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: "Gowun Batang", AppleMyungjo, Batang, serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--caret); outline-offset: 4px; }
+
+#shelf { max-width: 68rem; margin: 0 auto; padding: 12vh 2rem 6rem; }
+#shelf h1 { margin: 0; font-size: 2.75rem; font-weight: 400; }
+.intro { margin: .5rem 0 3.5rem; color: var(--faint); }
+#shelves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 3.5rem 4rem; }
+#mine { grid-column: 1 / -1; }
+#mine .books:not(:empty) { margin-bottom: 1.5rem; border-bottom: 1px solid var(--rule); }
+#shelf h2 { margin: 0 0 1rem; font-size: 1rem; font-weight: 400; color: var(--faint); }
+.books { list-style: none; margin: 0; padding: 0; }
+.books li { display: flex; align-items: baseline; gap: 1.5rem; border-top: 1px solid var(--rule); }
+.books a {
+  flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .25rem 1rem;
+  padding: 1.125rem 0; text-decoration: none;
+}
+.books .title { font-size: 1.3125rem; }
+.books a:hover .title { text-decoration: underline; text-underline-offset: .3em; text-decoration-color: var(--caret); }
+.books .meta { color: var(--faint); font-size: .9375rem; }
+.books .resume { grid-column: 1 / -1; color: var(--faint); font-size: .9375rem; }
+.books .remove { padding: .25rem 0; border: 0; background: none; color: var(--faint); font: inherit; font-size: .9375rem; cursor: pointer; }
+.books .remove:hover { color: var(--ink); }
+.note { margin: .75rem 0 0; color: var(--faint); font-size: .9375rem; }
+#import-note { margin: .75rem 0 0; }
+#import-note:empty { display: none; }
+
+/* ---- 책 ---- */
+#reader {
+  --w: min(34rem, 50vw - 2rem);        /* 한 쪽의 너비 */
+  --h: min(46rem, 100vh - 7.5rem);
+  --pad: clamp(1.5rem, 4vw, 3.5rem);   /* 쪽 안의 좌우 여백 */
+  --cols: 2;
+  height: 100vh; overflow: hidden;
+  display: grid; grid-template-rows: 3.5rem 1fr 3.5rem; justify-items: center; align-items: center;
+}
+#reader header, #reader footer {
+  width: calc(var(--w) * var(--cols)); display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  color: var(--faint); font-size: .9375rem; white-space: nowrap;
+}
+#reader header a { text-decoration: none; }
+#reader header a:hover, #reader footer button:hover:enabled { color: var(--ink); }
+#reader footer button { padding: .5rem 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+#reader footer button:disabled { visibility: hidden; }
+#chapters {
+  max-width: 24rem; min-width: 0; flex: 0 1 auto; padding: .25rem; border: 0; border-radius: 4px; text-overflow: ellipsis;
+  background: transparent; color: inherit; font: inherit; text-align: center; cursor: pointer;
+}
+#chapters option { background: var(--paper); color: var(--ink); }
+.where { min-width: 0; flex: 0 1 auto; display: flex; }
+#book-title { overflow: hidden; text-overflow: ellipsis; }
+#hint { margin: 0; color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+
+#count { margin-left: .75em; font-variant-numeric: tabular-nums; }
+
+#book {
+  position: relative; width: calc(var(--w) * var(--cols)); height: var(--h);
+  perspective: 4500px; box-shadow: 0 1.25rem 2.5rem -1rem var(--shade), 0 0 0 1px var(--rule);
+}
+#window { position: absolute; inset: 0; overflow: clip; }
+.pane { position: absolute; top: 0; width: var(--w); height: 100%; overflow: clip; background: var(--paper); }
+.pane.left { left: 0; background: linear-gradient(to left, var(--shade), transparent 9%) var(--paper); }
+.pane.right { right: 0; background: linear-gradient(to right, var(--shade), transparent 9%) var(--paper); }
+.num { position: absolute; bottom: 1.25rem; left: 0; right: 0; text-align: center; color: var(--faint); font-size: .8125rem; }
+
+/* 단(column) 하나가 책 한 쪽. 넘치는 글은 옆으로 단이 늘어나고, --page 만큼 밀어서 보여 준다. */
+.text {
+  position: absolute; top: 3.25rem; left: var(--pad);
+  width: calc(var(--w) * var(--cols) - var(--pad) * 2); height: round(down, var(--h) - 6.75rem, 2em);  /* 줄 높이(2em)의 배수 */
+  columns: var(--cols); column-gap: calc(var(--pad) * 2); column-fill: auto;
+  transform: translateX(calc(var(--w) * var(--page, 0) * -1));
+  font-size: 1.1875rem; line-height: 2; cursor: text;
+  font-kerning: none; font-variant-ligatures: none;  /* 글자를 하나씩 나눠도 줄바꿈이 안 변하게 */
+  orphans: 1; widows: 1;
+}
+.text p { margin: 0; text-indent: 1em; color: var(--faint); }
+.text p.read, .text .ok, .text .miss { color: var(--ink); }
+.text .miss { text-decoration: underline dotted var(--caret) 2px; text-underline-offset: .35em; }
+.text .caret { box-shadow: inset 0 -2px var(--caret); }
+/* 조합 중인 글자는 본문 글자 위에 겹쳐 그린다. 바꿔 넣으면 폭이 달라져 쪽이 밀린다. */
+.text .now { position: relative; color: transparent; }
+.text .now::after { content: attr(data-c); position: absolute; left: 0; top: 0; line-height: normal; text-indent: 0; color: var(--ink); }
+.text .enter { display: inline-block; width: 0; text-indent: .3em; white-space: nowrap; color: var(--caret); box-shadow: none; }
+#reader.away .caret { box-shadow: inset 0 -2px var(--rule); }
+.title-page { break-after: column; height: 100%; display: grid; place-content: center; text-align: center; }
+.title-page h2 { margin: 0; line-height: 1.35; font-size: 2.25rem; font-weight: 400; }
+.title-page span { color: var(--faint); }
+.text .title-page p { margin-top: 2.5rem; text-indent: 0; color: var(--ink); }
+.end button { margin-top: 1rem; }
+.end { break-inside: avoid; text-align: center; padding-top: 2em; }
+.text .end p { text-indent: 0; }
+#import, .end button { padding: .25rem 1.25rem; border: 1px solid var(--rule); border-radius: 6px;
+  background: none; color: inherit; font: inherit; font-size: 1rem; cursor: pointer;
+}
+#import:hover, .end button:hover { border-color: var(--caret); }
+
+/* ---- 넘어가는 종이 한 장. 조각들이 책등부터 차례로 안쪽에 들어 있어 각도가 쌓인다 (app.js 의 makeLeaf) ---- */
+.leaf, .strip, .face { position: absolute; top: 0; height: 100%; }
+.leaf, .strip { width: var(--strip); transform-style: preserve-3d; }
+.leaf { --strip: calc(var(--w) / 16); pointer-events: none; }   /* 16 = app.js 의 STRIPS */
+.leaf.next { left: 50%; }
+.leaf.prev { right: 50%; }
+.next .strip { left: 0; transform-origin: left; }
+.next .strip .strip { left: 100%; }
+.prev .strip { right: 0; transform-origin: right; }
+.prev .strip .strip { right: 100%; }
+.face { left: 0; width: calc(var(--strip) + .6px); overflow: clip; backface-visibility: hidden; }  /* .6px: 조각 사이 틈 방지 */
+.face.back { transform: rotateY(180deg); }
+.face .pane { left: calc(var(--strip) * var(--slice) * -1); right: auto; }
+.shade { position: absolute; inset: 0; opacity: 0; }
+.shade.from-left { background: linear-gradient(to right, #000, transparent); }
+.shade.from-right { background: linear-gradient(to left, #000, transparent); }
+.cover { pointer-events: none; }
+
+/* 쪽 하나만 떼어 낸 사본 */
+.text.sheet {
+  width: calc(var(--w) - var(--pad) * 2); columns: auto; transform: none;
+  overflow-x: visible; overflow-y: clip;
+}
+
+/* 창이 좁으면 한 쪽씩 */
+@media (max-width: 800px) {
+  #reader { --cols: 1; --w: min(34rem, 100vw - 2rem); }
+  #book > .pane.left { display: none; }
+}
+
+/* 화면에는 안 보이지만 한글 입력기가 붙는 진짜 입력칸. 커서 자리로 따라다닌다. */
+#input {
+  position: fixed; width: 1px; height: 2rem; padding: 0; border: 0; opacity: 0;
+  font-size: 1.1875rem; resize: none; overflow: hidden; pointer-events: none; white-space: nowrap;
+}
