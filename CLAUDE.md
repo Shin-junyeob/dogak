@@ -1,6 +1,7 @@
 # 도각
 
 책을 타이핑하며 읽는 정적 웹앱. 소개·실행 방법은 `README.md`.
+`main` 에 push 하면 GitHub Pages 가 https://shin-junyeob.github.io/dogak/ 에 바로 배포한다(저장소도 공개).
 
 ## 사용자가 정한 것
 - 키보드 소리는 넣지 않는다(각자 자기 키보드 소리로 즐기는 것). 속도·점수·경쟁 요소도 넣지 않는다.
